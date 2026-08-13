@@ -73,7 +73,9 @@ router.get('/:shortCode', async (req, res) => {
 
   try {
     // 1. Try Redis first — this is the hot path, should serve most traffic
+    // TEMPORARILY DISABLED FOR BENCHMARKING — force every request to hit MongoDB
     const cachedUrl = await redisClient.get(`url:${shortCode}`);
+    // const cachedUrl = null;
 
     if (cachedUrl) {
       // Fire-and-forget click tracking so it doesn't slow down the redirect
