@@ -1,0 +1,65 @@
+.app {
+  max-width: 700px;
+  margin: 40px auto;
+  font-family: system-ui, sans-serif;
+  padding: 0 20px;
+}
+
+.shorten-form form {
+  display: flex;
+  gap: 8px;
+}
+
+.shorten-form input {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.shorten-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.shorten-form button:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 8px;
+}
+
+.url-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.url-table th, .url-table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.long-url {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

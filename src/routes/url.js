@@ -67,6 +67,17 @@ router.get('/api/analytics/:shortCode', async (req, res) => {
   });
 });
 
+// GET /api/urls — list all shortened URLs, most recent first
+router.get('/api/urls', async (req, res) => {
+  try {
+    const urls = await Url.find().sort({ createdAt: -1 }).limit(50);
+    res.json(urls);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
+});
+
 // GET /:shortCode — redirect to the original URL (no Redis yet — Step 5 adds that)
 router.get('/:shortCode', async (req, res) => {
   const { shortCode } = req.params;
